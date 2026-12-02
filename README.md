@@ -131,6 +131,13 @@ xdocdiff-git is made possible by the following software and their authors. We ar
   This software would not have been possible without xdoc2txt and its support for so many formats, including
   Word, Excel, PowerPoint, PDF and Ichitaro. We are also grateful that it is still being developed.
 
+### License
+
+xdocdiff-git is released under the [BSD 3-Clause License](LICENSE).
+
+xdoc2txt is not included in this repository. It is separate software by hishida with its own terms of use;
+download it from the [official site](https://ebstudio.info/home/xdoc2txt.html) and follow the terms in its xdoc2txt.txt.
+
 ---
 
 <a id="japanese"></a>
@@ -261,3 +268,10 @@ xdocdiff-git は、次のソフトウェアとその作者の方々のおかげ�
 - **hishida 氏** — 文書からテキストを抽出する [xdoc2txt](https://ebstudio.info/home/xdoc2txt.html) の作者です。
   Word / Excel / PowerPoint / PDF / 一太郎など多様な形式に対応した xdoc2txt がなければ、
   本ソフトウェアは実現できませんでした。現在も開発を続けてくださっていることに感謝いたします。
+
+### ライセンス
+
+xdocdiff-git は [BSD 3-Clause License](LICENSE) で公開しています。
+
+xdoc2txt はこのリポジトリに含まれていません。hishida 氏による別のソフトウェアで、独自の利用条件があります。
+[公式サイト](https://ebstudio.info/home/xdoc2txt.html) から入手し、同梱の xdoc2txt.txt の利用条件に従ってください。
