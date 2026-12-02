@@ -40,7 +40,26 @@ The diff tool is chosen in this order:
 | Display names | File names | TortoiseGit's `%bname` / `%yname` (includes revision information) |
 | Settings file | None | `xdocdiff-git.ini` (optional) |
 
-### Building
+### Download
+
+1. Open the [Releases page](https://github.com/t-eimizu/xdocdiff-git/releases/latest) and download the zip for your Windows:
+   - `xdocdiff-git-<version>-x64.zip` … 64-bit Windows (recommended)
+   - `xdocdiff-git-<version>-x86.zip` … 32-bit Windows
+2. Unblock the downloaded zip before extracting it: right-click it → "Properties" → check "Unblock" → "OK".
+   You can also do this in PowerShell:
+
+   ```powershell
+   Unblock-File .\xdocdiff-git-1.0.0-x64.zip
+   ```
+
+   If you skip this, Windows may refuse to run `register-tortoisegit.ps1` because it was downloaded from the internet.
+3. Extract the zip. It contains `xdocdiff-git.exe`, `register-tortoisegit.ps1`, `xdocdiff-git.ini.sample`, `README.md` and `LICENSE`.
+4. Download xdoc2txt 2.x separately from the [official site](https://ebstudio.info/home/xdoc2txt.html) (it is not included in the zip).
+
+Then follow [Installation](#installation).
+You don't need to build xdocdiff-git yourself unless you want to change it.
+
+### Building from source (optional)
 
 You need Visual Studio 2022 (or Build Tools 2022) with "Desktop development with C++".
 
@@ -53,10 +72,12 @@ You can also open `xdocdiff-git.sln` in Visual Studio and build it there.
 The output is `bin\<Platform>\<Configuration>\xdocdiff-git.exe`.
 The VC++ runtime is linked statically, so no redistributable package is needed.
 
+<a id="installation"></a>
+
 ### Installation
 
 1. Create `C:\Program Files\xdocdiff-git\` (administrator rights required) and put these files in it:
-   - `xdocdiff-git.exe` (from `bin\x64\Release\`)
+   - `xdocdiff-git.exe` (from the downloaded zip, or from `bin\x64\Release\` if you built it yourself)
    - `xdoc2txt.exe` and `xdoc2txt.txt` from [xdoc2txt](https://ebstudio.info/home/xdoc2txt.html) 2.x (the 64-bit version is recommended)
 
    xdoc2txt 2.x requires the "Visual C++ 2015-2019 Redistributable" (see xdoc2txt.txt).
@@ -64,7 +85,8 @@ The VC++ runtime is linked statically, so no redistributable package is needed.
    with 1.x, text in .xlsx files made by applications other than Excel can be garbled or missing,
    and large files take a very long time to convert.
 
-2. Register xdocdiff-git with TortoiseGit by running the following in PowerShell (this changes the current user's settings only):
+2. Register xdocdiff-git with TortoiseGit by running the following in PowerShell, in the folder where you extracted the zip
+   (this changes the current user's settings only):
 
    ```powershell
    .\register-tortoisegit.ps1
@@ -72,6 +94,13 @@ The VC++ runtime is linked statically, so no redistributable package is needed.
    .\register-tortoisegit.ps1 -ExePath 'D:\tools\xdocdiff\xdocdiff-git.exe'
    # To register only some extensions
    .\register-tortoisegit.ps1 -Extensions .docx,.xlsx,.pptx,.pdf
+   ```
+
+   If PowerShell says that running scripts is disabled on this system, run it this way instead
+   (this allows the script for this one run only and does not change your execution policy):
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\register-tortoisegit.ps1
    ```
 
    To register it by hand, add the following for each extension in TortoiseGit's "Settings → Diff Viewer → Advanced...":
@@ -179,7 +208,26 @@ TortoiseSVN 用の [xdocdiff](https://freemind.s57.xrea.com/xdocdiff/index.html)
 | 表示名 | ファイル名 | TortoiseGit の `%bname` / `%yname`（リビジョン情報入り） |
 | 設定ファイル | なし | `xdocdiff-git.ini`（任意） |
 
-### ビルド
+### ダウンロード
+
+1. [リリースページ](https://github.com/t-eimizu/xdocdiff-git/releases/latest) を開き、お使いの Windows に合った zip をダウンロードします。
+   - `xdocdiff-git-<バージョン>-x64.zip` … 64bit 版 Windows（推奨）
+   - `xdocdiff-git-<バージョン>-x86.zip` … 32bit 版 Windows
+2. 展開する前に、ダウンロードした zip のブロックを解除します。zip を右クリック →「プロパティ」→「許可する」にチェック →「OK」。
+   PowerShell で次のように実行しても同じです。
+
+   ```powershell
+   Unblock-File .\xdocdiff-git-1.0.0-x64.zip
+   ```
+
+   解除しないと、インターネットから入手したファイルとして `register-tortoisegit.ps1` の実行が拒否されることがあります。
+3. zip を展開します。`xdocdiff-git.exe`、`register-tortoisegit.ps1`、`xdocdiff-git.ini.sample`、`README.md`、`LICENSE` が入っています。
+4. xdoc2txt 2.x は zip に含まれていないので、[公式サイト](https://ebstudio.info/home/xdoc2txt.html) から別途入手します。
+
+続けて [インストール](#install-ja) の手順に進んでください。
+プログラムを変更する場合を除き、自分でビルドする必要はありません。
+
+### ソースからのビルド（任意）
 
 Visual Studio 2022（または Build Tools 2022）の「C++ によるデスクトップ開発」が必要です。
 
@@ -192,17 +240,19 @@ build.bat Release x86  rem 32bit 版
 出力先は `bin\<Platform>\<Configuration>\xdocdiff-git.exe` です。
 VC++ ランタイムは静的リンクしているので、再頒布パッケージは不要です。
 
+<a id="install-ja"></a>
+
 ### インストール
 
 1. `C:\Program Files\xdocdiff-git\` を作り（管理者権限が必要）、次のファイルを置きます。
-   - `xdocdiff-git.exe`（`bin\x64\Release\` のもの）
+   - `xdocdiff-git.exe`（ダウンロードした zip のもの。自分でビルドした場合は `bin\x64\Release\` のもの）
    - `xdoc2txt.exe` と `xdoc2txt.txt` … [xdoc2txt](https://ebstudio.info/home/xdoc2txt.html) 2.x（64bit 版推奨）
 
    xdoc2txt 2.x は「Visual C++ 2015-2019 再頒布可能パッケージ」が必要です（xdoc2txt.txt 参照）。
    xdoc2txt 1.x（旧 xdocdiff 同梱版）でも動きますが、Excel 以外で作られた .xlsx で文字化けや
    セル値の欠落が起き、大きなファイルでは変換に非常に時間がかかるため、2.x を推奨します。
 
-2. TortoiseGit に登録します。PowerShell で次を実行してください（現在のユーザーの設定のみ変更）。
+2. TortoiseGit に登録します。zip を展開したフォルダで、PowerShell から次を実行してください（現在のユーザーの設定のみ変更）。
 
    ```powershell
    .\register-tortoisegit.ps1
@@ -210,6 +260,13 @@ VC++ ランタイムは静的リンクしているので、再頒布パッケー
    .\register-tortoisegit.ps1 -ExePath 'D:\tools\xdocdiff\xdocdiff-git.exe'
    # 拡張子を絞る場合
    .\register-tortoisegit.ps1 -Extensions .docx,.xlsx,.pptx,.pdf
+   ```
+
+   「このシステムではスクリプトの実行が無効になっている」と表示される場合は、次のように実行してください
+   （この1回だけスクリプトの実行を許可するもので、実行ポリシーの設定は変更しません）。
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\register-tortoisegit.ps1
    ```
 
    手動で登録する場合は、TortoiseGit の「設定 → 差分ビューア → 詳細...」で拡張子ごとに次を追加します。
