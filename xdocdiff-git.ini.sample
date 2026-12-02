@@ -1,0 +1,35 @@
+; xdocdiff-git の設定ファイル（任意）
+; xdocdiff-git.ini という名前で xdocdiff-git.exe と同じフォルダに置くと読み込まれます。
+; 文字コードは UTF-8 または Shift_JIS。行頭が ; か # の行はコメントです。
+
+[xdocdiff-git]
+
+; 差分ツールのコマンドライン。省略時は TortoiseGit の「差分ビューア」の設定を使い、
+; それも未設定（TortoiseGitMerge 内蔵）なら TortoiseGitMerge.exe を使います。
+; 使えるプレースホルダ: %base %mine %bname %yname %fname（自動的に "..." で囲まれます）
+;DiffTool="C:\Program Files\WinMerge\WinMergeU.exe" -e -u -dl %bname -dr %yname %base %mine
+;DiffTool="C:\Program Files\TortoiseGit\bin\TortoiseGitMerge.exe" /base:%base /mine:%mine /basename:%bname /minename:%yname
+
+; xdoc2txt.exe のパス。省略時は exe と同じフォルダ → PATH → %ProgramFiles%\xdocdiff-git →
+; %ProgramFiles(x86)%\xdocdiff の順に探します。
+; 相対パスは xdocdiff-git.exe のフォルダからの相対です。環境変数（%ProgramFiles% など）も使えます。
+;Xdoc2txt=C:\Program Files\xdocdiff-git\xdoc2txt.exe
+
+; xdoc2txt.exe に渡す追加オプション（-f, -d は指定しないでください）
+;   -x    : Excel 2007 以降で値のあるセルのみ出力
+;   -p    : 文書プロパティ（作成者・更新日時など）を出力
+;   -g=60 : PDF の字間調整
+;   -i    : iFilter を優先する（xdoc2txt 2.x）
+; xdoc2txt 2.x では、出力の文字コード指定（-s -j -e -u -8）がなければ自動的に -8 (UTF-8) を付けます。
+;Xdoc2txtOptions=-x
+
+; テキスト変換のタイムアウト（秒）。既定値 600
+; 数万行の Excel ファイルでは 1 ファイルの変換に 1 分以上かかることがあります。
+;ConvertTimeout=600
+
+; 1 にすると一時ファイル（%TEMP%\xdocdiff-git\...）を削除せずに残します
+;KeepTemp=0
+
+; 1 にすると差分ツール起動前に、実行するコマンドをメッセージボックスで表示します
+; （コマンドライン引数 /debug でも同じ）
+;Debug=0
